@@ -53,7 +53,6 @@ export default function Home() {
           <WhoWeServe />
           <SectionDivider />
           <WhatWeDo />
-          <SectionDivider />
           <ServiceDeepDives />
           <MarqueeSection />
           <WhyUs />

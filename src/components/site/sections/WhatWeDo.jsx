@@ -1,47 +1,59 @@
-import { Phone, Database, Globe, Megaphone, Bot } from "lucide-react";
-import SectionLabel from "../SectionLabel";
+import { motion } from "framer-motion";
 import ScrollReveal from "../ScrollReveal";
-import SplitReveal from "../SplitReveal";
-import GlowCard from "../GlowCard";
 import { wrap } from "../ui";
 
-const services = [
-  { icon: Phone, title: "Cold Calling & Lead Generation", body: "Trained callers turning cold lists into warm, ready-to-talk prospects." },
-  { icon: Database, title: "Data Services", body: "Accurate data pulling, list building, and CRM management, done for you." },
-  { icon: Globe, title: "Web & SEO", body: "Websites and search visibility built to bring in inbound leads." },
-  { icon: Megaphone, title: "PPC & Meta Ads", body: "Paid campaigns engineered for qualified leads, not just clicks." },
-  { icon: Bot, title: "AI Automations", body: "Automated follow-up and workflows that keep every lead engaged." },
-];
-
+/**
+ * Dramatic transition into the Services section.
+ * Acts as a cinematic curtain between "Who We Serve" and the
+ * immersive service deep-dive sequence below it.
+ */
 export default function WhatWeDo() {
   return (
-    <section id="services" className="relative py-28 sm:py-36">
-      <div className={wrap}>
-        <ScrollReveal>
-          <SectionLabel>What We Do</SectionLabel>
-        </ScrollReveal>
-        <SplitReveal
-          as="h2"
-          className="mt-6 max-w-4xl font-heading text-[clamp(2rem,5.5vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-white"
-          lines={[[{ t: "Five Core Services." }], [{ t: "One Seamless Growth Engine.", o: true }]]}
-        />
+    <section id="services" className="relative overflow-hidden bg-black py-32 sm:py-44">
+      {/* orange energy glow */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(50% 60% at 50% 50%, rgba(255,106,0,0.10), transparent 70%)",
+        }}
+      />
+      {/* horizontal light trail */}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute left-0 top-1/2 h-px w-full origin-left bg-gradient-to-r from-transparent via-[#FF6A00]/40 to-transparent"
+      />
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <GlowCard
-              key={s.title}
-              icon={s.icon}
-              title={s.title}
-              body={s.body}
-              tilt
-              delay={(i % 3) * 0.08}
-            >
-              <div className="mt-5 flex items-center gap-2 text-sm font-medium text-[#FF6A00] opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                Learn more <span aria-hidden>→</span>
-              </div>
-            </GlowCard>
-          ))}
-        </div>
+      <div className={`${wrap} relative text-center`}>
+        <ScrollReveal>
+          <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#FF6A00]">
+            <span className="h-px w-8 bg-[#FF6A00]/60" />
+            Services
+            <span className="h-px w-8 bg-[#FF6A00]/60" />
+          </span>
+        </ScrollReveal>
+
+        <motion.h2
+          initial={{ opacity: 0, filter: "blur(12px)" }}
+          whileInView={{ opacity: 1, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto mt-8 max-w-4xl font-heading text-[clamp(2rem,6vw,4.5rem)] font-bold leading-[1.0] tracking-tight text-white"
+        >
+          Five Functions.
+          <br />
+          <span className="text-[#FF6A00]">One Growth Engine.</span>
+        </motion.h2>
+
+        <ScrollReveal delay={0.2}>
+          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-[#A0A0A0] sm:text-lg">
+            Each service is a specialist team. Together, they form one seamless back-office
+            engine built to grow your real estate business.
+          </p>
+        </ScrollReveal>
       </div>
     </section>
   );

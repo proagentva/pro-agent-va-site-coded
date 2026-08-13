@@ -1,42 +1,45 @@
 import { Phone, Database, Globe, Megaphone, Bot } from "lucide-react";
 import { motion } from "framer-motion";
-import SectionLabel from "../SectionLabel";
 import ScrollReveal from "../ScrollReveal";
 import SplitReveal from "../SplitReveal";
 import CinematicServiceSequence from "../cinematic/CinematicServiceSequence";
 import { wrap } from "../ui";
 
 /**
- * 🎬 SERVICE VIDEOS — To swap any service's footage, paste your cinematic
- * video URL into its `video` field below (and a still frame into `poster`).
- * Everything else — scroll-scrubbing, masked reveals, text stages — is wired
- * automatically. Base44 uploaded file URLs (range-request supported) scrub best.
+ * Service data — exact names, descriptions, and capabilities per spec.
+ * Videos and posters are cinematic stock footage from Pexels.
+ * To swap any service's footage, paste your video URL into its `video` field
+ * (and a still frame into `poster`). Everything else is wired automatically.
  */
 const services = [
   {
     num: "01",
     icon: Phone,
-    tag: "Cold Calling",
-    title: "Cold Calling & Lead Generation",
-    intro:
-      "Dedicated, trained callers work your lists daily — turning cold data into qualified, appointment-ready conversations.",
-    steps: ["Prospecting", "Outreach Calls", "Qualifying", "Appointment Set", "Pipeline"],
+    tag: "Lead Generation",
+    title: "Lead Generation & Cold Calling",
+    shortName: "Cold Calling",
+    navLabel: "Lead Gen",
+    description:
+      "Turn targeted data into real conversations. Our team handles prospecting, cold calling, lead qualification, appointment setting, and outbound execution built around your market.",
+    steps: ["Prospecting", "Cold Calling", "Lead Qualification", "Appointment Setting", "Pipeline Entry"],
     result: "More conversations. More appointments. A pipeline that never goes cold.",
     poster:
-      "https://images.pexels.com/videos/7706953/aid-beautiful-business-call-7706953.jpeg?auto=compress&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/8867208/pexels-photo-8867208.jpeg?auto=compress&w=1260&h=750&dpr=1",
     video: "https://videos.pexels.com/video-files/7706953/7706953-uhd_2732_1440_25fps.mp4",
   },
   {
     num: "02",
     icon: Database,
-    tag: "Data Services",
-    title: "Data Services",
-    intro:
-      "Clean, accurate data is the foundation of every campaign. We source, verify, and organize the records that power your outreach.",
-    steps: ["Property Data", "Collection", "Skip Tracing", "Cleaning", "CRM Records"],
+    tag: "Data Management",
+    title: "Data Management",
+    shortName: "Data",
+    navLabel: "Data",
+    description:
+      "Build a cleaner, more accurate data foundation with list building, data management, skip tracing, cleaning, organization, and CRM support.",
+    steps: ["Property Data", "List Building", "Skip Tracing", "Data Cleaning", "CRM Records"],
     result: "Clean, accurate records that power every call, ad, and campaign.",
     poster:
-      "https://images.pexels.com/videos/34129037/analyzing-artificial-intelligence-background-black-background-design-34129037.jpeg?auto=compress&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/27141316/pexels-photo-27141316.jpeg?auto=compress&w=1260&h=750&dpr=1",
     video: "https://videos.pexels.com/video-files/34129037/14471988_2560_1440_30fps.mp4",
   },
   {
@@ -44,38 +47,44 @@ const services = [
     icon: Globe,
     tag: "Web & SEO",
     title: "Web & SEO",
-    intro:
-      "A fast, credible web presence that ranks — turning search traffic into a steady stream of inbound leads.",
-    steps: ["Design", "Pages Built", "Search Visibility", "Traffic", "Inbound Leads"],
+    shortName: "Web & SEO",
+    navLabel: "Web & SEO",
+    description:
+      "Build a stronger digital presence with modern websites, search optimization, conversion-focused experiences, and long-term organic visibility.",
+    steps: ["Concept", "Website Build", "Search Optimization", "Traffic Growth", "Inbound Leads"],
     result: "A site that ranks — and turns searchers into leads on autopilot.",
     poster:
-      "https://images.pexels.com/videos/13522186/coder-coding-computer-computer-software-13522186.jpeg?auto=compress&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/574069/pexels-photo-574069.jpeg?auto=compress&w=1260&h=750&dpr=1",
     video: "https://videos.pexels.com/video-files/13522186/13522186-uhd_2560_1440_25fps.mp4",
   },
   {
     num: "04",
     icon: Megaphone,
-    tag: "PPC & Meta Ads",
-    title: "PPC & Meta Ads",
-    intro:
-      "Targeted campaigns that generate qualified leads — reaching the right audience at the right time, every time.",
-    steps: ["Campaign Build", "Launch", "Audience Targeting", "Clicks", "Conversions"],
+    tag: "Meta & PPC Ads",
+    title: "Meta & PPC Ads",
+    shortName: "Ads",
+    navLabel: "Meta + PPC",
+    description:
+      "Turn paid traffic into measurable opportunities with targeted Meta and PPC campaigns, creative testing, optimization, and performance tracking.",
+    steps: ["Campaign Strategy", "Audience Targeting", "Ad Creative", "Launch", "Optimization"],
     result: "Qualified leads at a predictable cost — scaled with data, not guesswork.",
     poster:
-      "https://images.pexels.com/videos/7966582/achievement-business-computer-contemporary-7966582.jpeg?auto=compress&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&w=1260&h=750&dpr=1",
     video: "https://videos.pexels.com/video-files/7966582/7966582-uhd_2560_1440_25fps.mp4",
   },
   {
     num: "05",
     icon: Bot,
-    tag: "AI Automations",
-    title: "AI Automations",
-    intro:
-      "Smart automation that saves time and improves efficiency — streamlining repetitive tasks so your team can focus on closing.",
-    steps: ["Lead In", "AI Processing", "Auto Follow-Up", "CRM Update", "Tasks Done"],
+    tag: "Automations",
+    title: "Automations",
+    shortName: "Automations",
+    navLabel: "Automations",
+    description:
+      "Connect your systems and remove repetitive work with CRM workflows, AI-powered follow-up, lead routing, notifications, task automation, and intelligent processes.",
+    steps: ["Lead In", "AI Recognition", "Workflow Trigger", "Auto Follow-Up", "CRM Update"],
     result: "Leads nurtured, follow-ups sent, and tasks completed — automatically.",
     poster:
-      "https://images.pexels.com/videos/29167798/3d-render-3d-rendering-abstract-animation-29167798.jpeg?auto=compress&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&w=1260&h=750&dpr=1",
     video: "https://videos.pexels.com/video-files/29167798/12595751_2560_1440_30fps.mp4",
   },
 ];
@@ -83,27 +92,30 @@ const services = [
 export default function ServiceDeepDives() {
   return (
     <section id="service-deep-dives" className="relative bg-black">
-      {/* intro header */}
+      {/* intro header — "FIVE FUNCTIONS. ONE GROWTH ENGINE." */}
       <div className={`${wrap} relative py-28 sm:py-36`}>
         <div
           className="pointer-events-none absolute inset-0"
           style={{ background: "radial-gradient(55% 45% at 80% 12%, rgba(255,106,0,0.08), transparent 70%)" }}
         />
         <ScrollReveal>
-          <SectionLabel>Service Deep-Dives</SectionLabel>
+          <span className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#FF6A00]">
+            <span className="h-px w-8 bg-[#FF6A00]/60" />
+            The Services
+          </span>
         </ScrollReveal>
         <SplitReveal
           as="h2"
-          className="mt-6 max-w-4xl font-heading text-[clamp(2rem,5.5vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-white"
-          lines={[[{ t: "Every Function, " }, { t: "Engineered to Scale.", o: true }]]}
+          className="mt-6 max-w-5xl font-heading text-[clamp(2.5rem,9vw,7rem)] font-bold leading-[0.92] tracking-tight text-white"
+          lines={[[{ t: "Five " }, { t: "Functions.", o: true }], [{ t: "One " }, { t: "Growth Engine.", o: true }]]}
         />
-        <ScrollReveal delay={0.1}>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A0A0A0] sm:text-lg">
-            Five specialist teams, one back-office engine. Scroll through each service to see exactly how the
-            work gets done — and the result it delivers.
+        <ScrollReveal delay={0.15}>
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-[#A0A0A0] sm:text-lg">
+            Five specialist teams, one back-office engine. Scroll through each service to
+            experience exactly how the work gets done — and the result it delivers.
           </p>
         </ScrollReveal>
-        <ScrollReveal delay={0.18}>
+        <ScrollReveal delay={0.25}>
           <div className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.25em] text-white/50">
             <motion.span
               animate={{ y: [0, 5, 0] }}

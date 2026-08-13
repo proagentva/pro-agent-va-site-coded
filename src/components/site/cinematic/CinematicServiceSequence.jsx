@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useCallback } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
 import ServiceLayer from "./ServiceLayer";
+import ServiceNav from "./ServiceNav";
 
 /**
  * Continuous cinematic sequence: a single pinned viewport where all five
@@ -27,8 +28,22 @@ export default function CinematicServiceSequence({ services }) {
     }
   });
 
+  const handleNavigate = useCallback(
+    (i) => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const target = el.offsetTop + (el.offsetHeight * (i / services.length)) + 2;
+      window.scrollTo({ top: target, behavior: "smooth" });
+    },
+    [services.length]
+  );
+
   return (
-    <section ref={sectionRef} className="relative bg-black" style={{ height: `${services.length * 90}vh` }}>
+    <section
+      ref={sectionRef}
+      className="relative bg-black"
+      style={{ height: `${services.length * 90}vh` }}
+    >
       <div className="sticky top-0 h-screen overflow-hidden">
         {services.map((s, i) =>
           Math.abs(i - activeIndex) <= 1 ? (
@@ -42,6 +57,11 @@ export default function CinematicServiceSequence({ services }) {
             />
           ) : null
         )}
+        <ServiceNav
+          services={services}
+          activeIndex={activeIndex}
+          onNavigate={handleNavigate}
+        />
       </div>
     </section>
   );

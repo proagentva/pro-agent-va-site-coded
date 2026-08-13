@@ -240,3 +240,30 @@ html.lenis body {
     transform: rotate(-360deg);
   }
 }
+
+/* Cinematic scan line — horizontal sweep across the reel */
+.scan-line {
+  animation: scan-sweep 6s ease-in-out infinite;
+}
+@keyframes scan-sweep {
+  0%, 100% {
+    top: 10%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    animation: none;
+    display: none;
+  }
+}
