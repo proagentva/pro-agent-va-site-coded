@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -31,28 +30,23 @@ export default function ContactSection() {
     if (status === "loading") return;
     setStatus("loading");
     try {
-      await base44.entities.Lead.create(form);
-      // Notify the admin of the new lead.
-      try {
-        await base44.integrations.Core.SendEmail({
-          to: "proagentva@gmail.com",
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          cc: "hello@proagentva.com",
           subject: `New Lead: ${form.name} (${form.business_type})`,
-          body: [
-            `A new lead just submitted the contact form.`,
-            ``,
-            `Name: ${form.name}`,
-            `Email: ${form.email}`,
-            `Phone: ${form.phone || "—"}`,
-            `Business Type: ${form.business_type}`,
-            `Message:`,
-            form.message || "—",
-            ``,
-            `Reply directly to ${form.email} to follow up.`,
-          ].join("\n"),
-        });
-      } catch (e) {
-        // Email failure should not affect the user's success state.
-      }
+          from_name: "Pro Agent VA Services — Website",
+          name: form.name,
+          email: form.email,
+          phone: form.phone || "—",
+          business_type: form.business_type,
+          message: form.message || "—",
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || "Submission failed");
       setStatus("success");
       setForm({ name: "", email: "", phone: "", business_type: "", message: "" });
     } catch (err) {

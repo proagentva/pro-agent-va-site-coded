@@ -60,6 +60,18 @@ VITE_BASE44_APP_BASE_URL=https://your-app.base44.app
 
 When you use `base44 dev`, the command injects the local Base44 values for you, so `.env.local` is mainly needed for frontend-only workflows.
 
+## Environment Variables
+
+The "Prefer to write?" contact form (`src/components/site/sections/ContactSection.jsx`) submits directly to [Web3Forms](https://web3forms.com) and requires an access key:
+
+```bash
+VITE_WEB3FORMS_KEY=your_web3forms_access_key
+```
+
+Add this to `.env.local` for local development. Without it, the form will submit but Web3Forms will reject it, so the site will show the error state.
+
+Submissions are emailed to `proagentva@gmail.com` (the address tied to the access key) with `hello@proagentva.com` cc'd.
+
 ## Publish Your Changes
 
 After pushing your changes to git, open the Base44 dashboard and publish the app:
