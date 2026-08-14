@@ -9,7 +9,7 @@ import { wrap } from "../ui";
  */
 export default function WhatWeDo() {
   return (
-    <section id="services" className="relative overflow-hidden bg-black py-32 sm:py-44">
+    <section id="services" className="relative overflow-hidden bg-black pb-8 pt-32 sm:pb-10 sm:pt-44">
       {/* orange energy glow */}
       <div
         className="pointer-events-none absolute inset-0"
