@@ -7,6 +7,17 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
+import About from './pages/About';
+import CaseStudies from './pages/CaseStudies';
+import LeadGenerationPage from './pages/services/LeadGenerationPage';
+import DataManagementPage from './pages/services/DataManagementPage';
+import WebSeoPage from './pages/services/WebSeoPage';
+import MetaPpcPage from './pages/services/MetaPpcPage';
+import AutomationsPage from './pages/services/AutomationsPage';
+import AdminBookkeepingPage from './pages/services/AdminBookkeepingPage';
+import PricingPage from './pages/PricingPage';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -35,6 +46,17 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/terms-of-service" element={<TermsOfService />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/case-studies" element={<CaseStudies />} />
+      <Route path="/services/lead-generation-cold-calling" element={<LeadGenerationPage />} />
+      <Route path="/services/data-management" element={<DataManagementPage />} />
+      <Route path="/services/web-seo" element={<WebSeoPage />} />
+      <Route path="/services/meta-ppc-ads" element={<MetaPpcPage />} />
+      <Route path="/services/automations" element={<AutomationsPage />} />
+      <Route path="/services/admin-bookkeeping" element={<AdminBookkeepingPage />} />
+      <Route path="/pricing" element={<PricingPage />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
