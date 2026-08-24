@@ -1,71 +1,98 @@
-import { useEffect, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Star, Quote, ArrowLeft, ArrowRight } from "lucide-react";
+import { Quote, Play } from "lucide-react";
 import SectionLabel from "../SectionLabel";
 import ScrollReveal from "../ScrollReveal";
 import SplitReveal from "../SplitReveal";
+import GlowCard from "../GlowCard";
 import Parallax from "../Parallax";
 import { wrap } from "../ui";
 
-const testimonials = [
+const videoTestimonials = [
   {
+    name: "Ryan Byrd",
+    company: "Executive Pro Home Buyers",
+    videoId: "RoUD_lPQTaY",
+    url: "https://youtube.com/shorts/RoUD_lPQTaY",
     quote:
-      "Pro Agent VA rebuilt our entire outbound engine. Within the first 60 days our qualified seller appointments tripled — and I finally stopped spending evenings on the dialer.",
-    name: "Marcus Reeves",
-    role: "Top-Producing Agent · Phoenix, AZ",
-    initials: "MR",
+      "Before ProAgent VA, me and my partner were in a constant bottleneck. It's much easier now. Shout out to Saif and ProAgent VA.",
   },
   {
+    name: "Norman Taylor",
+    company: "Taylor Made Property Solutions",
+    videoId: "Tb2PbMV-I18",
+    url: "https://youtube.com/shorts/Tb2PbMV-I18",
     quote:
-      "Their cold-calling and data team found deals we never would have touched. Two acquisitions in the first quarter that paid for the service many times over.",
-    name: "Danielle Cho",
-    role: "Investor · Atlanta, GA",
-    initials: "DC",
-  },
-  {
-    quote:
-      "The AI follow-up automations alone changed our business. Every lead gets nurtured instantly now — we stopped leaking deals to slow response times.",
-    name: "Tyler Brandt",
-    role: "Wholesaler · Dallas–Fort Worth, TX",
-    initials: "TB",
-  },
-  {
-    quote:
-      "Professional, consistent, and genuinely invested in our numbers. It feels less like a vendor and more like a growth partner that happens to run our back office.",
-    name: "Priya Nair",
-    role: "Broker-Owner · Austin, TX",
-    initials: "PN",
+      "The communication is top notch, and the best part — they handle everything without me being there.",
   },
 ];
 
-const AUTOPLAY_MS = 7000;
+const writtenTestimonials = [
+  {
+    name: "Joseph Tipa",
+    role: "US Real Estate Wholesaler",
+    quote:
+      "Saif and his team are rockstars. I started out as a total newbie in this industry — back then it was just me and Saif. Now we're a team of six, closing deals every month.",
+  },
+  {
+    name: "Rebecca Garcia",
+    role: "Executive Home Group",
+    quote:
+      "My back-office tasks were a mess. We started with one small project together, and now I honestly can't imagine running my business without ProAgent VA.",
+  },
+  {
+    name: "Simon Davey",
+    role: "Vista Property Solutions",
+    quote:
+      "These guys are a blessing. They took over my systems and automated everything, which freed up my time to close more deals. More power to the ProAgent VA team.",
+  },
+];
+
+function VideoTestimonial({ t, delay, reverse }) {
+  return (
+    <ScrollReveal delay={delay}>
+      <div
+        className={`flex flex-col items-center gap-8 sm:flex-row sm:items-center ${
+          reverse ? "sm:flex-row-reverse" : ""
+        }`}
+      >
+        <a
+          href={t.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor
+          aria-label={`Watch ${t.name}'s video testimonial on YouTube`}
+          className="shrink-0"
+        >
+          <div className="animate-float-drift-2 relative h-[300px] w-[168px] overflow-hidden rounded-[24px] border-2 border-[#FF6A00]/40 shadow-[0_0_30px_rgba(255,106,0,0.25)] sm:h-[340px] sm:w-[190px]">
+            <img
+              src={`https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg`}
+              alt={`${t.name} video testimonial thumbnail`}
+              className="h-full w-full object-cover"
+              draggable={false}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-[#FF6A00]/90 shadow-[0_0_20px_rgba(255,106,0,0.6)]">
+                <Play className="h-5 w-5 translate-x-0.5 fill-white text-white" strokeWidth={0} />
+              </span>
+            </div>
+          </div>
+        </a>
+        <div className="max-w-sm text-center sm:text-left">
+          <Quote className="mx-auto h-8 w-8 text-[#FF6A00]" strokeWidth={1.5} />
+          <p className="mt-3 font-heading text-lg font-medium leading-snug text-white sm:text-xl">
+            "{t.quote}"
+          </p>
+          <p className="mt-4 text-sm font-semibold text-[#FF8A3D]">{t.name}</p>
+          <p className="text-xs text-[#808080]">{t.company}</p>
+        </div>
+      </div>
+    </ScrollReveal>
+  );
+}
 
 export default function Testimonials() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const count = testimonials.length;
-
-  const go = useCallback(
-    (dir) => setIndex((i) => (i + dir + count) % count),
-    [count]
-  );
-
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % count), AUTOPLAY_MS);
-    return () => clearInterval(t);
-  }, [paused, count]);
-
-  const active = testimonials[index];
-
   return (
-    <section
-      id="testimonials"
-      className="relative overflow-hidden py-28 sm:py-36"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Subtle parallax background fields */}
+    <section id="testimonials" className="relative overflow-hidden py-28 sm:py-36">
       <Parallax speed={0.14} className="pointer-events-none absolute inset-0">
         <div
           className="absolute left-1/2 top-[-12%] h-[420px] w-[820px] -translate-x-1/2 rounded-full opacity-70"
@@ -78,14 +105,14 @@ export default function Testimonials() {
       </Parallax>
       <Parallax speed={-0.08} className="pointer-events-none absolute inset-0">
         <span className="absolute left-[-2%] top-[8%] select-none font-heading text-[28vw] font-bold leading-none text-white/[0.025] sm:text-[22vw]">
-          “
+          "
         </span>
         <span className="absolute right-[-1%] bottom-[4%] select-none font-heading text-[28vw] font-bold leading-none text-white/[0.025] sm:text-[22vw]">
-          ”
+          "
         </span>
       </Parallax>
 
-      <div className={wrap}>
+      <div className={`${wrap} relative`}>
         <ScrollReveal>
           <SectionLabel>Client Success Stories</SectionLabel>
         </ScrollReveal>
@@ -94,78 +121,22 @@ export default function Testimonials() {
           className="mt-6 max-w-4xl font-heading text-[clamp(2rem,5.5vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-white"
           lines={[[{ t: "Trusted by " }, { t: "Real Estate Operators", o: true }], [{ t: "Who Close More Deals" }]]}
         />
-      </div>
 
-      {/* Full-width slider stage */}
-      <div className="relative mt-14 sm:mt-20">
-        <div className="relative overflow-hidden">
-          <AnimatePresence mode="wait">
-            <motion.blockquote
-              key={index}
-              initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -28, filter: "blur(6px)" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto max-w-5xl px-5 text-center sm:px-8"
-            >
-              <div className="mx-auto mb-8 flex justify-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-[#FF6A00] text-[#FF6A00]" strokeWidth={1.5} />
-                ))}
-              </div>
-
-              <Quote className="mx-auto mb-8 h-9 w-9 text-[#FF6A00]/70" strokeWidth={1.5} />
-
-              <p className="mx-auto max-w-4xl font-heading text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl md:text-[2.5rem] md:leading-[1.18]">
-                {active.quote}
-              </p>
-
-              <div className="mt-10 flex items-center justify-center gap-4">
-                <div className="grid h-12 w-12 place-items-center rounded-full border border-[#FF6A00]/30 bg-[#FF6A00]/10 text-sm font-semibold text-[#FF8A3D]">
-                  {active.initials}
-                </div>
-                <div className="text-left">
-                  <p className="font-semibold text-white">{active.name}</p>
-                  <p className="text-sm text-[#A0A0A0]">{active.role}</p>
-                </div>
-              </div>
-            </motion.blockquote>
-          </AnimatePresence>
+        <div className="mt-16 space-y-16 sm:mt-20 sm:space-y-24">
+          {videoTestimonials.map((t, i) => (
+            <VideoTestimonial key={t.name} t={t} delay={i * 0.1} reverse={i % 2 === 1} />
+          ))}
         </div>
 
-        {/* Controls */}
-        <div className="mt-12 flex items-center justify-center gap-6">
-          <button
-            type="button"
-            aria-label="Previous testimonial"
-            onClick={() => go(-1)}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/80 transition-colors duration-300 hover:border-[#FF6A00]/60 hover:text-white"
-          >
-            <ArrowLeft className="h-5 w-5" strokeWidth={1.75} />
-          </button>
-
-          <div className="flex items-center gap-2.5">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Go to testimonial ${i + 1}`}
-                onClick={() => setIndex(i)}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
-                  i === index ? "w-8 bg-[#FF6A00]" : "w-1.5 bg-white/25 hover:bg-white/50"
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            aria-label="Next testimonial"
-            onClick={() => go(1)}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/80 transition-colors duration-300 hover:border-[#FF6A00]/60 hover:text-white"
-          >
-            <ArrowRight className="h-5 w-5" strokeWidth={1.75} />
-          </button>
+        <div className="mt-20 grid gap-6 sm:mt-24 md:grid-cols-3">
+          {writtenTestimonials.map((t, i) => (
+            <GlowCard key={t.name} delay={i * 0.1}>
+              <Quote className="h-6 w-6 text-[#FF6A00]/70" strokeWidth={1.5} />
+              <p className="mt-4 text-sm leading-relaxed text-white">"{t.quote}"</p>
+              <p className="mt-5 text-sm font-semibold text-white">{t.name}</p>
+              <p className="text-xs text-[#A0A0A0]">{t.role}</p>
+            </GlowCard>
+          ))}
         </div>
       </div>
     </section>

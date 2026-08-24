@@ -5,11 +5,12 @@ import MagneticButton from "./MagneticButton";
 import { btnOrange } from "./ui";
 
 const links = [
-  { label: "Services", href: "#services" },
-  { label: "Who We Serve", href: "#who-we-serve" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Who We Serve", href: "/#who-we-serve" },
+  { label: "Why Us", href: "/#why-us" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Nav() {
@@ -48,7 +49,7 @@ export default function Nav() {
         </nav>
 
         <div className="hidden lg:block">
-          <MagneticButton href="#contact" className={btnOrange}>
+          <MagneticButton href="/#contact" className={btnOrange}>
             Schedule a Discovery Call
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </MagneticButton>
@@ -77,7 +78,7 @@ export default function Nav() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className={`mt-3 ${btnOrange}`}
             >

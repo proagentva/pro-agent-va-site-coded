@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
-export default function CountUp({ to, suffix = "", duration = 1.8, className }) {
+export default function CountUp({ to, prefix = "", suffix = "", duration = 1.8, className }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const [val, setVal] = useState(0);
@@ -22,6 +22,7 @@ export default function CountUp({ to, suffix = "", duration = 1.8, className }) 
 
   return (
     <span ref={ref} className={className}>
+      {prefix}
       {val}
       {suffix}
     </span>

@@ -1,4 +1,4 @@
-import { Phone, Database, Globe, Megaphone, Bot } from "lucide-react";
+import { Phone, Database, Globe, Megaphone, Bot, Calculator, ArrowRight } from "lucide-react";
 import GlowCard from "../GlowCard";
 import { wrap } from "../ui";
 
@@ -8,6 +8,7 @@ import { wrap } from "../ui";
 const services = [
   {
     num: "01",
+    slug: "lead-generation-cold-calling",
     icon: Phone,
     tag: "Lead Generation",
     title: "Lead Generation & Cold Calling",
@@ -18,6 +19,7 @@ const services = [
   },
   {
     num: "02",
+    slug: "data-management",
     icon: Database,
     tag: "Data Management",
     title: "Data Management",
@@ -28,6 +30,7 @@ const services = [
   },
   {
     num: "03",
+    slug: "web-seo",
     icon: Globe,
     tag: "Web & SEO",
     title: "Web & SEO",
@@ -38,6 +41,7 @@ const services = [
   },
   {
     num: "04",
+    slug: "meta-ppc-ads",
     icon: Megaphone,
     tag: "Meta & PPC Ads",
     title: "Meta & PPC Ads",
@@ -48,6 +52,7 @@ const services = [
   },
   {
     num: "05",
+    slug: "automations",
     icon: Bot,
     tag: "Automations",
     title: "Automations",
@@ -55,6 +60,17 @@ const services = [
       "Connect your systems and remove repetitive work with CRM workflows, AI-powered follow-up, lead routing, notifications, task automation, and intelligent processes.",
     steps: ["Lead In", "AI Recognition", "Workflow Trigger", "Auto Follow-Up", "CRM Update"],
     result: "Leads nurtured, follow-ups sent, and tasks completed — automatically.",
+  },
+  {
+    num: "06",
+    slug: "admin-bookkeeping",
+    icon: Calculator,
+    tag: "Admin & Bookkeeping",
+    title: "Admin & Bookkeeping",
+    description:
+      "Keep the back office running clean — accurate data entry, organized bookkeeping, invoicing, and reporting that keeps your numbers audit-ready whenever you need them.",
+    steps: ["Data Entry", "Bookkeeping", "Invoicing", "Reconciliation", "Reporting"],
+    result: "Clean books, clear numbers — ready whenever you need them.",
   },
 ];
 
@@ -81,6 +97,14 @@ export default function ServiceDeepDives() {
                 ))}
               </ul>
               <p className="mt-5 text-sm font-medium text-white/80">{s.result}</p>
+              <a
+                href={`/services/${s.slug}`}
+                data-cursor
+                className="group/link mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#FF8A3D] transition-colors hover:text-[#FF6A00]"
+              >
+                Learn more
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
+              </a>
             </GlowCard>
           ))}
         </div>

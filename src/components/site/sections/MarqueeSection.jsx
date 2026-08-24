@@ -1,6 +1,6 @@
 import { Sparkles } from "lucide-react";
 
-const rowA = ["AI Automation", "Lead Gen", "Cold Calling", "Data Services", "Web & SEO"];
+const rowA = ["AI Automation", "Lead Gen", "Cold Calling", "Data Services", "Web & SEO", "Admin & Bookkeeping"];
 const rowB = ["PPC & Meta Ads", "Outbound Prospecting", "CRM Management", "Skip Tracing", "Live Transfers"];
 
 function Row({ items, reverse }) {

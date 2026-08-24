@@ -5,9 +5,9 @@ import CountUp from "../CountUp";
 import { wrap } from "../ui";
 
 const stats = [
-  { to: 5, suffix: "", label: "Core Service Lines" },
-  { to: 10, suffix: "X", label: "Faster Execution" },
-  { to: 24, suffix: "/7", label: "Pipeline Coverage" },
+  { to: 6, suffix: "", label: "Core Service Lines" },
+  { to: 5, prefix: "3-", suffix: "X", label: "Faster Execution", note: "Illustrative — individual results vary" },
+  { to: 13, suffix: "+", label: "Real Estate Companies Served" },
 ];
 
 export default function Solution() {
@@ -40,10 +40,12 @@ export default function Solution() {
               <div className="flex h-full flex-col items-center justify-center px-6 py-14 text-center">
                 <CountUp
                   to={s.to}
+                  prefix={s.prefix}
                   suffix={s.suffix}
                   className="font-heading text-6xl font-bold text-[#FF6A00] sm:text-7xl"
                 />
                 <p className="mt-3 text-sm font-medium uppercase tracking-[0.15em] text-[#A0A0A0]">{s.label}</p>
+                {s.note && <p className="mt-1 text-[11px] italic text-[#6b6b6b]">{s.note}</p>}
               </div>
             </ScrollReveal>
           ))}

@@ -6,7 +6,7 @@ import SplitReveal from "../SplitReveal";
 import FloatingShapes from "../FloatingShapes";
 import { btnOrange } from "../ui";
 
-const marqueeItems = ["Cold Calling", "Data Services", "Web & SEO", "PPC & Meta Ads", "AI Automations"];
+const marqueeItems = ["Cold Calling", "Data Services", "Web & SEO", "PPC & Meta Ads", "AI Automations", "Admin & Bookkeeping"];
 
 const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const base = reduced ? 0.15 : 1.75;

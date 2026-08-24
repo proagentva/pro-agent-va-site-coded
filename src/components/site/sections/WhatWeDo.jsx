@@ -43,7 +43,7 @@ export default function WhatWeDo() {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto mt-8 max-w-4xl font-heading text-[clamp(2rem,6vw,4.5rem)] font-bold leading-[1.0] tracking-tight text-white"
         >
-          Five Functions.
+          Six Functions.
           <br />
           <span className="text-[#FF6A00]">One Growth Engine.</span>
         </motion.h2>

@@ -7,7 +7,7 @@ export default function Logo({ variant = "nav", className }) {
   if (variant === "stacked") {
     return (
       <a
-        href="#home"
+        href="/"
         data-cursor
         className={`inline-flex items-center ${className || ""}`}
         aria-label="Pro Agent VA Services — home"
@@ -26,7 +26,7 @@ export default function Logo({ variant = "nav", className }) {
   // Nav lockup: real transparent icon + crisp brand text
   return (
     <a
-      href="#home"
+      href="/"
       data-cursor
       className={`group inline-flex items-center gap-1 ${className || ""}`}
       aria-label="Pro Agent VA Services — home"

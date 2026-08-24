@@ -99,6 +99,13 @@
     animation: marquee 45s linear infinite;
   }
 
+  .animate-float-drift {
+    animation: float-drift 6s ease-in-out infinite;
+  }
+  .animate-float-drift-2 {
+    animation: float-drift-2 7s ease-in-out infinite;
+  }
+
   .text-gradient-orange {
     background: linear-gradient(90deg, #FF6A00, #FF8A3D);
     -webkit-background-clip: text;
@@ -117,7 +124,9 @@
   }
   .animate-marquee,
   .animate-marquee-rev,
-  .animate-marquee-slow {
+  .animate-marquee-slow,
+  .animate-float-drift,
+  .animate-float-drift-2 {
     animation: none;
   }
 }
@@ -137,6 +146,85 @@
   }
   50% {
     transform: translateY(-14px);
+  }
+}
+
+@keyframes float-drift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(6px, -14px); }
+  50% { transform: translate(-4px, -6px); }
+  75% { transform: translate(5px, 10px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes float-drift-2 {
+  0% { transform: translate(0, 0); }
+  30% { transform: translate(-5px, -12px); }
+  60% { transform: translate(4px, -4px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes scene-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes ring-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes arc-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes cell-flash {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scene-pulse,
+  .animate-ring-ping,
+  .animate-arc-pulse,
+  .animate-cell-flash {
+    animation: none;
+  }
+}
+
+.animate-scene-pulse {
+  animation: scene-pulse 7s ease-in-out infinite;
+}
+
+/* Automations hero animation (gear + AI chip + circuit nodes) */
+.gear-ring {
+  transform-origin: 256px 256px;
+  animation: gearSpin 7s linear infinite;
+}
+@keyframes gearSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.circuit-node {
+  animation: nodePulse 7s ease-in-out infinite;
+  transform-origin: center;
+}
+.circuit-node.n1 { animation-delay: 0s; }
+.circuit-node.n2 { animation-delay: 0.4s; }
+.circuit-node.n3 { animation-delay: 0.8s; }
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  15% { opacity: 1; transform: scale(1.25); }
+  30% { opacity: 0.6; transform: scale(1); }
+}
+.chip-glow { filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 10px rgba(255,255,255,0.6)); }
+.gear-glow { filter: drop-shadow(0 0 3px #FF6A00) drop-shadow(0 0 10px rgba(255,106,0,0.6)); }
+.circuit-glow { filter: drop-shadow(0 0 3px #3B82F6) drop-shadow(0 0 10px rgba(59,130,246,0.6)); }
+@media (prefers-reduced-motion: reduce) {
+  .gear-ring,
+  .circuit-node {
+    animation: none;
   }
 }
 
