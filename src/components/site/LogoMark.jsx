@@ -1,14 +1,14 @@
-const ICON_URL =
-"https://media.base44.com/images/public/6a736b2c04eac33792459149/f3db9f62f_ProAgentVA-Logo7.png";
+import iconColor from "@/assets/brand/icon-color.webp";
 
-export default function LogoMark({ className, blend = true }) {
+export default function LogoMark({ className }) {
   return (
-    <img src="https://media.base44.com/images/public/6a736b2c04eac33792459149/f3db9f62f_ProAgentVA-Logo7.png"
-
-    alt="Pro Agent VA Services"
-    draggable={false}
-    className={`object-contain rounded ${className || ""}`}
-    style={blend ? { mixBlendMode: "screen" } : undefined} />);
-
-
+    <img
+      src={iconColor}
+      alt="Pro Agent VA Services"
+      width="256"
+      height="256"
+      draggable={false}
+      className={`object-contain ${className || ""}`}
+    />
+  );
 }

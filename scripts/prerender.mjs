@@ -22,7 +22,7 @@ const organization = {
   name: "Pro Agent VA Services",
   alternateName: "ProAgent VA",
   url: `${SITE}/`,
-  logo: "https://media.base44.com/images/public/6a736b2c04eac33792459149/4778c4a92_ProAgentVA-Logo7.png",
+  logo: `${SITE}/logo.png`,
   image: OG_IMAGE,
   description:
     "Done-for-you growth team for U.S. real estate agents, investors and wholesalers: cold calling, data management, web & SEO, Meta & PPC ads, AI automation, and admin & bookkeeping.",
