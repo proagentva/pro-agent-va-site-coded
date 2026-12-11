@@ -4,7 +4,7 @@ import ScrollReveal from "../ScrollReveal";
 import SplitReveal from "../SplitReveal";
 import GlowCard from "../GlowCard";
 import { wrap } from "../ui";
-import saifHeadshot from "@/assets/team/saif-headshot.png";
+import saifHeadshot from "@/assets/team/saif-headshot.webp";
 
 const stats = [
   { value: "400,000+", label: "Calls Made" },

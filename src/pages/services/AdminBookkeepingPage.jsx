@@ -1,5 +1,5 @@
 import ServicePageLayout from "@/components/site/service-animation/ServicePageLayout";
-import iconAdminBookkeeping from "@/assets/icons/icon-admin-bookkeeping.png";
+import iconAdminBookkeeping from "@/assets/icons/icon-admin-bookkeeping.webp";
 
 function AdminBookkeepingOverlay() {
   return (

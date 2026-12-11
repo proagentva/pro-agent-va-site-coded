@@ -7,7 +7,7 @@ import { wrap } from "../ui";
 
 const cards = [
   { icon: Target, title: "Real Estate Specialists", body: "We only work with real estate professionals — no generic scripts, no learning curve." },
-  { icon: Zap, title: "10X Faster Execution", body: "Lean, trained teams that move at the speed your pipeline needs." },
+  { icon: Zap, title: "3–5X Faster Execution", body: "Lean, trained teams that move at the speed your pipeline needs." },
   { icon: Wallet, title: "Fraction of In-House Cost", body: "Full-function support without the overhead of full-time hires." },
   { icon: Layers, title: "Full-Funnel Coverage", body: "Outreach, data, marketing, and automation — one accountable partner." },
 ];

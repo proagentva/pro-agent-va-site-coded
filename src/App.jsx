@@ -1,81 +1,29 @@
-import { Toaster } from "@/components/ui/toaster"
-import { QueryClientProvider } from '@tanstack/react-query'
-import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import PageNotFound from './lib/PageNotFound';
-import { AuthProvider, useAuth } from '@/lib/AuthContext';
-import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-import ScrollToTop from './components/ScrollToTop';
-import Home from './pages/Home';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
-import About from './pages/About';
-import CaseStudies from './pages/CaseStudies';
-import LeadGenerationPage from './pages/services/LeadGenerationPage';
-import DataManagementPage from './pages/services/DataManagementPage';
-import WebSeoPage from './pages/services/WebSeoPage';
-import MetaPpcPage from './pages/services/MetaPpcPage';
-import AutomationsPage from './pages/services/AutomationsPage';
-import AdminBookkeepingPage from './pages/services/AdminBookkeepingPage';
-import PricingPage from './pages/PricingPage';
+import { lazy, Suspense } from "react";
+import { Route, Routes } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
+import { routes, notFoundRoute } from "./routes";
 
-const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+const lazyPages = new Map([...routes, notFoundRoute].map((r) => [r.path, lazy(r.load)]));
 
-  // Show loading spinner while checking app public settings or auth
-  if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
-  }
+// `preloaded` holds the page component for the URL being opened, already loaded,
+// so the first render (in the browser and in the prerender) never waits on a chunk.
+export default function App({ preloaded = {} }) {
+  const pageFor = (path) => {
+    const Page = preloaded[path] || lazyPages.get(path);
+    return <Page />;
+  };
 
-  // Handle authentication errors
-  if (authError) {
-    if (authError.type === 'user_not_registered') {
-      return <UserNotRegisteredError />;
-    } else if (authError.type === 'auth_required') {
-      // Redirect to login automatically
-      navigateToLogin();
-      return null;
-    }
-  }
-
-  // Render the main app
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/terms-of-service" element={<TermsOfService />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/case-studies" element={<CaseStudies />} />
-      <Route path="/services/lead-generation-cold-calling" element={<LeadGenerationPage />} />
-      <Route path="/services/data-management" element={<DataManagementPage />} />
-      <Route path="/services/web-seo" element={<WebSeoPage />} />
-      <Route path="/services/meta-ppc-ads" element={<MetaPpcPage />} />
-      <Route path="/services/automations" element={<AutomationsPage />} />
-      <Route path="/services/admin-bookkeeping" element={<AdminBookkeepingPage />} />
-      <Route path="/pricing" element={<PricingPage />} />
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Suspense fallback={<div className="min-h-screen bg-[#0A0A0A]" />}>
+        <Routes>
+          {routes.map((r) => (
+            <Route key={r.path} path={r.path} element={pageFor(r.path)} />
+          ))}
+          <Route path="*" element={pageFor("*")} />
+        </Routes>
+      </Suspense>
+    </>
   );
-};
-
-
-function App() {
-
-  return (
-    <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <ScrollToTop />
-          <AuthenticatedApp />
-        </Router>
-        <Toaster />
-      </QueryClientProvider>
-    </AuthProvider>
-  )
 }
-
-export default App

@@ -1,34 +1,22 @@
 # AGENTS.md
 
-## Project Context
+Marketing site for Pro Agent VA Services (www.proagentva.com): Vite + React + Tailwind, deployed on Vercel from `main`.
 
-This is a Base44 app repository. Treat it as user-owned application code, keep changes focused on the user's request, and preserve existing project conventions.
+## How it is built
 
-Start with `README.md` for local setup, environment variables, and publish workflow.
+- `npm run build` = browser bundle (`vite build`) + server bundle of `src/entry-server.jsx` + `scripts/prerender.mjs`.
+- The prerender writes one static HTML file per route in `src/routes.js` (real content, title, meta,
+  canonical, JSON-LD), plus `404.html` and `sitemap.xml`. Vercel serves them with `cleanUrls`; unknown
+  URLs get `404.html` with a real 404 status. There is no SPA catch-all rewrite.
+- Every page must call `usePageMeta({ title, description, path })`; the prerender fails without it.
+- Adding a page: create it under `src/pages`, add it to `src/routes.js`. The sitemap updates itself.
+- Contact details (phones, email, address, service links) live in `src/lib/contact.js`.
 
-## Base44 References
+## Environment variables (Vercel)
 
-- CLI overview: https://docs.base44.com/developers/references/cli/get-started/overview.md
-- Agent skills: https://docs.base44.com/developers/backend/overview/skills.md
+- `VITE_WEB3FORMS_KEY` — contact form delivery.
+- `VITE_GA4_ID`, `VITE_META_PIXEL_ID` — analytics; leave unset to keep tracking off.
 
-If your agent supports Agent Skills, install or update Base44 skills before Base44-specific work:
+## Checks
 
-```bash
-npx skills add base44/skills
-```
-
-## Key Files
-
-- `src/`: frontend application source.
-- `src/api/base44Client.js`: frontend Base44 SDK client.
-- `vite.config.js`: Vite config and Base44 Vite plugin setup.
-- `.env.local`: local-only environment values; never commit secrets.
-
-## Working Notes
-
-- Use `base44 dev` as the default local development command when you need the local Base44 backend. It can run the backend and frontend together.
-- When docs or code mention the frontend being started automatically, that usually means the Base44 project config includes `site.serveCommand`, for example `"serveCommand": "npm run dev"` in `base44/config.jsonc`.
-- Use `npm run dev` only for frontend-only work against the hosted Base44 backend.
-- Prefer the existing Base44 CLI workflow over adding new npm scripts for Base44-specific tasks.
-- Reuse the existing SDK client and Vite plugin patterns before adding new Base44 integration paths.
-- Run the relevant checks from `package.json` before finishing code changes.
+Run `npm run build` and `npm run lint` before finishing a change.

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Quote, Play } from "lucide-react";
+import { Quote, Play, ArrowRight } from "lucide-react";
 import SectionLabel from "../SectionLabel";
 import ScrollReveal from "../ScrollReveal";
 import SplitReveal from "../SplitReveal";
@@ -144,6 +144,17 @@ export default function Testimonials() {
               <p className="text-xs text-[#A0A0A0]">{t.role}</p>
             </GlowCard>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <a
+            href="/case-studies"
+            data-cursor
+            className="group inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#FF6A00]/10"
+          >
+            See the results in our case studies
+            <ArrowRight className="h-4 w-4 text-[#FF6A00] transition-transform group-hover:translate-x-0.5" />
+          </a>
         </div>
       </div>
     </section>

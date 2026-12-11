@@ -17,8 +17,16 @@ import Team from "@/components/site/sections/Team";
 import Pricing from "@/components/site/sections/Pricing";
 import ContactSection from "@/components/site/sections/ContactSection";
 import FinalCTA from "@/components/site/sections/FinalCTA";
+import usePageMeta from "@/hooks/usePageMeta";
 
 export default function Home() {
+  usePageMeta({
+    title: "Real Estate Virtual Assistants & Growth Team | Pro Agent VA Services",
+    description:
+      "Cold calling, data services, web & SEO, paid ads, and AI automation — the back-office engine that lets agents, investors, and wholesalers focus on closing deals.",
+    path: "/",
+  });
+
   return (
     <PageShell>
       <Hero />

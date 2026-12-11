@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ServicePageLayout from "@/components/site/service-animation/ServicePageLayout";
-import iconMetaPpc from "@/assets/icons/icon-meta-ppc.png";
+import iconMetaPpc from "@/assets/icons/icon-meta-ppc.webp";
 
 function MetaPpcOverlay() {
   const [reach, setReach] = useState(120);

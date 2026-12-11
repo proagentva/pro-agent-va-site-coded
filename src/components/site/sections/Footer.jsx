@@ -1,7 +1,9 @@
-import { Globe, Phone, Mail, MapPin, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Mail, MapPin, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 import Logo from "../Logo";
 import Parallax from "../Parallax";
 import { wrap } from "../ui";
+import PhoneLink from "../PhoneLink";
+import { PHONES, EMAIL, ADDRESS, SERVICES } from "@/lib/contact";
 
 const quickLinks = [
   { label: "Services", href: "/#services" },
@@ -72,7 +74,17 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A0A0A0]">Legal</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A0A0A0]">Services</p>
+            <ul className="mt-5 space-y-3">
+              {SERVICES.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} data-cursor className="text-sm text-white/80 transition-colors hover:text-[#FF6A00]">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-[#A0A0A0]">Legal</p>
             <ul className="mt-5 space-y-3">
               {legalLinks.map((l) => (
                 <li key={l.href}>
@@ -87,24 +99,19 @@ export default function Footer() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A0A0A0]">Contact</p>
             <ul className="mt-5 space-y-3 text-sm text-white/80">
+              {PHONES.map((p) => (
+                <li key={p.tel}>
+                  <PhoneLink phone={p} />
+                </li>
+              ))}
               <li>
-                <a href="https://proagentva.com" data-cursor className="inline-flex items-center gap-2 transition-colors hover:text-[#FF6A00]">
-                  <Globe className="h-4 w-4 shrink-0 text-[#FF6A00]" /> proagentva.com
-                </a>
-              </li>
-              <li>
-                <a href="mailto:hello@proagentva.com" data-cursor className="inline-flex items-center gap-2 transition-colors hover:text-[#FF6A00]">
-                  <Mail className="h-4 w-4 shrink-0 text-[#FF6A00]" /> hello@proagentva.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+923045991593" data-cursor className="inline-flex items-center gap-2 transition-colors hover:text-[#FF6A00]">
-                  <Phone className="h-4 w-4 shrink-0 text-[#FF6A00]" /> +92-304-5991593
+                <a href={`mailto:${EMAIL}`} data-cursor className="inline-flex items-center gap-2 transition-colors hover:text-[#FF6A00]">
+                  <Mail className="h-4 w-4 shrink-0 text-[#FF6A00]" /> {EMAIL}
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6A00]" />
-                <span>2nd Floor, Royal Business Tower, Lahore, Pakistan</span>
+                <span>{ADDRESS}</span>
               </li>
             </ul>
           </div>

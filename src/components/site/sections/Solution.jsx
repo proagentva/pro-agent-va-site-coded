@@ -6,7 +6,7 @@ import { wrap } from "../ui";
 
 const stats = [
   { to: 6, suffix: "", label: "Core Service Lines" },
-  { to: 5, prefix: "3-", suffix: "X", label: "Faster Execution", note: "Illustrative — individual results vary" },
+  { static: "3–5X", label: "Faster Execution", note: "Illustrative — individual results vary" },
   { to: 13, suffix: "+", label: "Real Estate Companies Served" },
 ];
 
@@ -38,12 +38,16 @@ export default function Solution() {
           {stats.map((s, i) => (
             <ScrollReveal key={s.label} delay={i * 0.1} className="bg-[#0e0e0e]">
               <div className="flex h-full flex-col items-center justify-center px-6 py-14 text-center">
-                <CountUp
-                  to={s.to}
-                  prefix={s.prefix}
-                  suffix={s.suffix}
-                  className="font-heading text-6xl font-bold text-[#FF6A00] sm:text-7xl"
-                />
+                {s.static ? (
+                  <span className="font-heading text-6xl font-bold text-[#FF6A00] sm:text-7xl">{s.static}</span>
+                ) : (
+                  <CountUp
+                    to={s.to}
+                    prefix={s.prefix}
+                    suffix={s.suffix}
+                    className="font-heading text-6xl font-bold text-[#FF6A00] sm:text-7xl"
+                  />
+                )}
                 <p className="mt-3 text-sm font-medium uppercase tracking-[0.15em] text-[#A0A0A0]">{s.label}</p>
                 {s.note && <p className="mt-1 text-[11px] italic text-[#6b6b6b]">{s.note}</p>}
               </div>

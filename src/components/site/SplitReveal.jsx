@@ -11,8 +11,8 @@ export default function SplitReveal({
   className,
   lines,
   delay = 0,
-  stagger = 0.022,
-  start = "top 88%",
+  stagger = 0.05,
+  start = "top 92%",
   once = true,
   immediate = false,
 }) {
@@ -21,14 +21,15 @@ export default function SplitReveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const chars = el.querySelectorAll("[data-l]");
+    // Animate word by word (not letter by letter) so headings land in well under a second.
+    const chars = el.querySelectorAll("[data-w]");
     if (reduced) {
       gsap.set(chars, { y: 0, opacity: 1 });
       return;
     }
-    gsap.set(chars, { y: "0.6em", opacity: 0 });
+    gsap.set(chars, { y: "0.4em", opacity: 0 });
     if (immediate) {
-      gsap.to(chars, { y: 0, opacity: 1, duration: 0.7, delay, ease: "power3.out", stagger });
+      gsap.to(chars, { y: 0, opacity: 1, duration: 0.45, delay, ease: "power3.out", stagger });
       return;
     }
     const st = ScrollTrigger.create({
@@ -36,7 +37,7 @@ export default function SplitReveal({
       start,
       once,
       onEnter: () =>
-        gsap.to(chars, { y: 0, opacity: 1, duration: 0.7, delay, ease: "power3.out", stagger }),
+        gsap.to(chars, { y: 0, opacity: 1, duration: 0.45, delay, ease: "power3.out", stagger }),
     });
     return () => st.kill();
   }, [delay, stagger, start, once, immediate]);
@@ -60,19 +61,11 @@ export default function SplitReveal({
               ) : (
                 <span
                   key={i}
+                  data-w
                   className="inline-block"
-                  style={{ whiteSpace: "nowrap", color: w.orange ? "#FF6A00" : undefined }}
+                  style={{ whiteSpace: "nowrap", color: w.orange ? "#FF6A00" : undefined, willChange: "transform, opacity" }}
                 >
-                  {w.word.split("").map((ch, ci) => (
-                    <span
-                      key={ci}
-                      data-l
-                      className="inline-block"
-                      style={{ willChange: "transform, opacity" }}
-                    >
-                      {ch}
-                    </span>
-                  ))}
+                  {w.word}
                 </span>
               )
             )}

@@ -1,9 +1,11 @@
-import { ArrowRight, Globe, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ScrollReveal from "../ScrollReveal";
 import MagneticButton from "../MagneticButton";
 import Logo from "../Logo";
 import FloatingShapes from "../FloatingShapes";
 import { wrap, btnOrange } from "../ui";
+import PhoneLink from "../PhoneLink";
+import { PHONES } from "@/lib/contact";
 
 export default function FinalCTA() {
   return (
@@ -40,12 +42,9 @@ export default function FinalCTA() {
         </ScrollReveal>
         <ScrollReveal delay={0.26}>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm text-[#A0A0A0] sm:flex-row sm:gap-8">
-            <span className="inline-flex items-center gap-2">
-              <Globe className="h-4 w-4 text-[#FF6A00]" /> proagentva.com
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Phone className="h-4 w-4 text-[#FF6A00]" /> +92-304-5991593
-            </span>
+            {PHONES.map((p) => (
+              <PhoneLink key={p.tel} phone={p} />
+            ))}
           </div>
         </ScrollReveal>
       </div>

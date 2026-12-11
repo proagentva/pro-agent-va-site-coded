@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ServicePageLayout from "@/components/site/service-animation/ServicePageLayout";
-import iconLeadGen from "@/assets/icons/icon-lead-gen.png";
+import iconLeadGen from "@/assets/icons/icon-lead-gen.webp";
 
 function LeadGenOverlay() {
   const [count, setCount] = useState(1);

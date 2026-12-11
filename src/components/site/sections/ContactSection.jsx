@@ -16,8 +16,9 @@ import SplitReveal from "../SplitReveal";
 import CalendlyEmbed from "../CalendlyEmbed";
 import MagneticButton from "../MagneticButton";
 import { wrap, btnOrange } from "../ui";
+import { trackConversion } from "@/lib/analytics";
 
-const businessTypes = ["Agent/Broker", "Investor", "Wholesaler"];
+const businessTypes = ["Agent/Broker", "Investor", "Wholesaler", "Other"];
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", business_type: "", message: "" });
@@ -48,6 +49,7 @@ export default function ContactSection() {
       const data = await res.json();
       if (!data.success) throw new Error(data.message || "Submission failed");
       setStatus("success");
+      trackConversion("contact_form_submitted");
       setForm({ name: "", email: "", phone: "", business_type: "", message: "" });
     } catch (err) {
       setStatus("error");
@@ -117,6 +119,8 @@ export default function ContactSection() {
                   <Label htmlFor="name" className="text-[#A0A0A0]">Name</Label>
                   <Input
                     id="name"
+                    name="name"
+                    autoComplete="name"
                     required
                     value={form.name}
                     onChange={(e) => update("name", e.target.value)}
@@ -128,6 +132,8 @@ export default function ContactSection() {
                   <Label htmlFor="email" className="text-[#A0A0A0]">Email</Label>
                   <Input
                     id="email"
+                    name="email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={form.email}
@@ -140,6 +146,9 @@ export default function ContactSection() {
                   <Label htmlFor="phone" className="text-[#A0A0A0]">Phone</Label>
                   <Input
                     id="phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
                     value={form.phone}
                     onChange={(e) => update("phone", e.target.value)}
                     placeholder="Optional"
@@ -148,7 +157,7 @@ export default function ContactSection() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="business_type" className="text-[#A0A0A0]">Business Type</Label>
-                  <Select value={form.business_type} onValueChange={(v) => update("business_type", v)}>
+                  <Select name="business_type" value={form.business_type} onValueChange={(v) => update("business_type", v)}>
                     <SelectTrigger
                       id="business_type"
                       className="border-white/10 bg-[#0e0e0e] text-white data-[placeholder]:text-[#6b6b6b]"
@@ -168,6 +177,7 @@ export default function ContactSection() {
                   <Label htmlFor="message" className="text-[#A0A0A0]">Message</Label>
                   <Textarea
                     id="message"
+                    name="message"
                     rows={4}
                     value={form.message}
                     onChange={(e) => update("message", e.target.value)}

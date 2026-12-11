@@ -1,5 +1,5 @@
 import ServicePageLayout from "@/components/site/service-animation/ServicePageLayout";
-import iconDataManagement from "@/assets/icons/icon-data-management.png";
+import iconDataManagement from "@/assets/icons/icon-data-management.webp";
 
 function DataManagementOverlay() {
   return (

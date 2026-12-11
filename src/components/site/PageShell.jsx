@@ -1,7 +1,6 @@
 import Nav from "@/components/site/Nav";
 import SmoothScroll from "@/components/site/SmoothScroll";
 import ScrollProgress from "@/components/site/ScrollProgress";
-import LoadingScreen from "@/components/site/LoadingScreen";
 import MouseGlow from "@/components/site/MouseGlow";
 import Particles from "@/components/site/Particles";
 import FloatingBlobs from "@/components/site/FloatingBlobs";
@@ -14,7 +13,6 @@ const NOISE =
 export default function PageShell({ children }) {
   return (
     <SmoothScroll>
-      <LoadingScreen />
       <ScrollProgress />
       <div className="relative min-h-screen overflow-x-hidden bg-[#0A0A0A] text-white">
         <CustomCursor />

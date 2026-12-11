@@ -9,7 +9,8 @@ import { btnOrange } from "../ui";
 const marqueeItems = ["Cold Calling", "Data Services", "Web & SEO", "PPC & Meta Ads", "AI Automations", "Admin & Bookkeeping"];
 
 const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const base = reduced ? 0.15 : 1.75;
+// No loading screen any more, so the hero starts almost immediately.
+const base = reduced ? 0 : 0.05;
 
 export default function Hero() {
   return (
@@ -28,16 +29,17 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: base }}
+          transition={{ duration: 0.4, delay: base }}
           className="flex justify-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6A00]/30 bg-[#FF6A00]/10 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#FF8A3D]">
-            Your 360 Business Solution
-          </span>
+          {/* The keyword line is the page's H1 for search engines; the big headline below is visual. */}
+          <h1 className="inline-flex max-w-3xl items-center gap-2 rounded-full border border-[#FF6A00]/30 bg-[#FF6A00]/10 px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.2em] text-[#FF8A3D]">
+            Real Estate Virtual Assistants &amp; Growth Team for U.S. Investors, Agents &amp; Wholesalers
+          </h1>
         </motion.div>
 
         <SplitReveal
-          as="h1"
+          as="p"
           className="mt-10 text-center font-heading text-[clamp(2.5rem,12vw,8.5rem)] font-bold uppercase leading-[0.92] tracking-tight text-white"
           immediate
           delay={base + 0.1}
@@ -47,7 +49,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: base + 0.5 }}
+          transition={{ duration: 0.5, delay: base + 0.25 }}
           className="mx-auto mt-7 max-w-2xl text-center text-base leading-relaxed text-[#A0A0A0] sm:text-lg"
         >
           Cold calling, data services, web &amp; SEO, paid ads, and AI automation — the back-office engine
@@ -57,7 +59,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: base + 0.65 }}
+          transition={{ duration: 0.5, delay: base + 0.35 }}
           className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row"
         >
           <MagneticButton href="#contact" className={btnOrange}>
@@ -73,7 +75,7 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: base + 0.9 }}
+        transition={{ duration: 0.6, delay: base + 0.5 }}
         className="mt-20 sm:mt-24"
       >
         <Marquee items={marqueeItems} />

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ssrMeta } from "@/lib/ssrMeta";
 
 const SITE_URL = "https://www.proagentva.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
@@ -28,6 +29,10 @@ function upsertCanonical(href) {
  * path should start with "/" (e.g. "/about"); use "" for the homepage.
  */
 export default function usePageMeta({ title, description, path = "", image = DEFAULT_OG_IMAGE }) {
+  // During the build-time prerender there is no DOM: record the tags so the
+  // prerender script can write them into each page's static HTML.
+  if (typeof window === "undefined") ssrMeta.current = { title, description, path, image };
+
   useEffect(() => {
     const url = `${SITE_URL}${path}`;
 

@@ -1,5 +1,5 @@
 import ServicePageLayout from "@/components/site/service-animation/ServicePageLayout";
-import iconWebSeo from "@/assets/icons/icon-web-seo.png";
+import iconWebSeo from "@/assets/icons/icon-web-seo.webp";
 
 function WebSeoOverlay() {
   return (

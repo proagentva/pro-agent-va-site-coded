@@ -6,7 +6,7 @@ import { wrap } from "../ui";
 
 const stats = [
   { to: 500, suffix: "+", label: "Leads Generated Per Campaign" },
-  { to: 10, suffix: "X", label: "Faster Outreach Execution" },
+  { static: "3–5X", label: "Faster Outreach Execution" },
   { static: "24/7", label: "Automated Lead Follow-Up" },
   { to: 100, suffix: "%", label: "US Real Estate Focused" },
 ];

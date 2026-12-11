@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
+import { trackPageView } from "@/lib/analytics";
 
 const getHashId = (hash) => {
   const rawId = hash.slice(1);
@@ -14,6 +15,11 @@ const getHashId = (hash) => {
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();
+
+  // Meta Pixel page view on in-app navigation (the first view is sent on load).
+  useEffect(() => {
+    if (navigationType !== "POP") trackPageView();
+  }, [pathname, navigationType]);
 
   useEffect(() => {
     if (navigationType === "POP") return;
