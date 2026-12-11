@@ -34,7 +34,7 @@ export default function Hero() {
         >
           {/* The keyword line is the page's H1 for search engines; the big headline below is visual. */}
           <h1 className="inline-flex max-w-3xl items-center gap-2 rounded-full border border-[#FF6A00]/30 bg-[#FF6A00]/10 px-4 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.2em] text-[#FF8A3D]">
-            Real Estate Virtual Assistants &amp; Growth Team for U.S. Investors, Agents &amp; Wholesalers
+            Real Estate Virtual Assistants for U.S. Investors, Agents &amp; Wholesalers
           </h1>
         </motion.div>
 

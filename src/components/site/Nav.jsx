@@ -36,7 +36,7 @@ function ServicesMenu() {
       </a>
       {open && (
         <div className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-4">
-          <div className="rounded-2xl border border-white/10 bg-[#0e0e0e]/95 p-2 shadow-2xl backdrop-blur-xl">
+          <div className="rounded-2xl border border-white/10 bg-[#0e0e0e] p-2 shadow-2xl">
             {SERVICES.map((s) => (
               <a
                 key={s.href}
@@ -108,7 +108,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <div className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-white/10 bg-[#0A0A0A]/95 px-5 py-6 backdrop-blur-xl lg:hidden">
+        <div className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-white/10 bg-[#0A0A0A] px-5 py-6 lg:hidden">
           <div className="flex flex-col gap-1">
             <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#6b6b6b]">Services</p>
             {SERVICES.map((s) => (
